@@ -25,6 +25,8 @@ export interface CliConfig {
   todo: { enabled: boolean }
   /** `fetch_url`: reading a page as text, under the HTTP tool's denied hosts and local-address rule. */
   fetch: { enabled: boolean }
+  /** `tutor_tools`: study help tools (tutor_save, tutor_quiz, tutor_progress, tutor_list). */
+  tutorTools: { enabled: boolean }
   /** The git tools, on the same workspace and file policy as the file tools. */
   git: { enabled: boolean }
   /** Where the file and shell tools work, and whether it is provisioned per run. */
@@ -183,6 +185,8 @@ export function loadConfigFromEnv(
   // On unless turned off: unlike the tools above it reaches nothing outside
   // the conversation, and a list of steps is what a person watching wants.
   const todo = { enabled: env.TODO_TOOL !== '0' && env.TODO_TOOL !== 'false' }
+  // On unless turned off: tutor tools (tutor_save, tutor_quiz, tutor_progress, tutor_list).
+  const tutorTools = { enabled: env.TUTOR_TOOLS !== '0' && env.TUTOR_TOOLS !== 'false' }
   // Off unless asked for, like every tool that reaches the network.
   const fetch = { enabled: env.FETCH_TOOL === '1' || env.FETCH_TOOL === 'true' }
 
@@ -263,6 +267,7 @@ export function loadConfigFromEnv(
       vision,
       todo,
       fetch,
+      tutorTools,
       git,
       workspace,
       shell: shell.config,
