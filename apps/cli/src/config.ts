@@ -25,6 +25,8 @@ export interface CliConfig {
   todo: { enabled: boolean }
   /** `fetch_url`: reading a page as text, under the HTTP tool's denied hosts and local-address rule. */
   fetch: { enabled: boolean }
+  /** `read_document`: extract text from PDFs and office documents. */
+  readDocument: { enabled: boolean }
   /** The git tools, on the same workspace and file policy as the file tools. */
   git: { enabled: boolean }
   /** Where the file and shell tools work, and whether it is provisioned per run. */
@@ -185,6 +187,8 @@ export function loadConfigFromEnv(
   const todo = { enabled: env.TODO_TOOL !== '0' && env.TODO_TOOL !== 'false' }
   // Off unless asked for, like every tool that reaches the network.
   const fetch = { enabled: env.FETCH_TOOL === '1' || env.FETCH_TOOL === 'true' }
+  // On unless turned off: read_document extracts text from PDFs and office documents.
+  const readDocument = { enabled: env.READ_DOCUMENT !== '0' && env.READ_DOCUMENT !== 'false' }
 
   const workspace = {
     session: env.WORKSPACE_SESSION === '1' || env.WORKSPACE_SESSION === 'true',
@@ -263,6 +267,7 @@ export function loadConfigFromEnv(
       vision,
       todo,
       fetch,
+      readDocument,
       git,
       workspace,
       shell: shell.config,
