@@ -20,6 +20,7 @@ import {
 import { createSessionWorkspace, mountFileTools, openWorkspace, type Workspace } from '@open-agent/tools-files'
 import { mountGitTools } from '@open-agent/tools-git'
 import { fetchUrlTool, httpRequestTool } from '@open-agent/tools-http'
+import { readDocumentTool } from '@open-agent/tools-documents'
 import { todoWriteTool } from '@open-agent/tools-todo'
 import { viewImageTool } from '@open-agent/tools-vision'
 import { BraveSearchProvider, TavilySearchProvider, webSearchTool } from '@open-agent/tools-search'
@@ -201,6 +202,11 @@ export async function createRuntime({
       tools.register(
         fetchUrlTool({ network: { deniedHosts: config.http.deniedHosts, allowLocal: config.http.allowLocal } }),
       )
+    }
+
+    if (config.readDocument.enabled) {
+      tools.register(readDocumentTool())
+      write('Document tools loaded (read_document: PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, TXT, MD, CSV).\n')
     }
 
     if (config.search.provider !== 'none') {
