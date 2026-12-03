@@ -21,6 +21,7 @@ import { createSessionWorkspace, mountFileTools, openWorkspace, type Workspace }
 import { mountGitTools } from '@open-agent/tools-git'
 import { fetchUrlTool, httpRequestTool } from '@open-agent/tools-http'
 import { todoWriteTool } from '@open-agent/tools-todo'
+import { mountTutorTools } from '@open-agent/tools-tutor'
 import { viewImageTool } from '@open-agent/tools-vision'
 import { BraveSearchProvider, TavilySearchProvider, webSearchTool } from '@open-agent/tools-search'
 import { mountDecisionTools } from '@open-agent/tools-decision'
@@ -180,6 +181,9 @@ export async function createRuntime({
     }
 
     if (config.todo.enabled) tools.register(todoWriteTool())
+    if (config.tutorTools.enabled) {
+      mountTutorTools(tools, () => workspace?.root ?? cwd)
+    }
 
     if (config.vision.enabled) {
       // Images come from the workspace only when one exists for the file,
